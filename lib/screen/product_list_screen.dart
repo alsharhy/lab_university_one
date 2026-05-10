@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import '../models/product.dart';
 import 'product_details_screen.dart';
+import '../FristScreen.dart';
 
 class ProductListScreen extends StatelessWidget {
   const ProductListScreen({super.key});
 
   final List<Product> products = const [
-    // ضع منتجات تكنلوجيا مثلا لابتوب وايفون وسامسونج وغيره
     Product(
       name: "Laptop",
       description:
@@ -107,6 +107,32 @@ class ProductListScreen extends StatelessWidget {
             ),
           );
         },
+      ),
+      bottomNavigationBar: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: ElevatedButton.icon(
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => const FristScreen()),
+            );
+          },
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Colors.deepPurple,
+            foregroundColor: Colors.white,
+            elevation: 8,
+            shadowColor: Colors.deepPurple.withOpacity(0.5),
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
+          ),
+          icon: const Icon(Icons.arrow_forward_ios, size: 16),
+          label: const Text(
+            "Go to First Exercise",
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+        ),
       ),
     );
   }
